@@ -33,9 +33,7 @@ export default function Projects() {
           setrepoFunction("Error");
         });
     };
-    if (openSource.display) {
-      getRepoData();
-    }
+    getRepoData();
   }, []);
 
   function setrepoFunction(array) {

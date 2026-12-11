@@ -14,7 +14,7 @@ export default function Achievement() {
       <div className="main" id="achievements">
         <div className="achievement-main-div">
           <div className="achievement-header">
-            <h2
+            <h1
               className={
                 isDark
                   ? "dark-mode heading achievement-heading"
@@ -22,7 +22,7 @@ export default function Achievement() {
               }
             >
               {achievementSection.title}
-            </h2>
+            </h1>
             <p
               className={
                 isDark
@@ -44,8 +44,6 @@ export default function Achievement() {
                     description: card.subtitle,
                     image: card.image,
                     imageAlt: card.imageAlt,
-                    badgeImage: card.badgeImage,
-                    badgeAlt: card.badgeAlt,
                     footer: card.footerLink
                   }}
                 />

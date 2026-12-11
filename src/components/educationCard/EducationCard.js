@@ -30,15 +30,15 @@ export default function EducationCard({school}) {
                 ref={imgRef}
                 className="education-roundedimg"
                 src={school.logo}
-                alt=""
+                alt={school.schoolName}
               />
             </div>
           )}
           <div className="education-card-right">
-            <h3 className="education-text-school">{school.schoolName}</h3>
+            <h5 className="education-text-school">{school.schoolName}</h5>
 
             <div className="education-text-details">
-              <p
+              <h5
                 className={
                   isDark
                     ? "dark-mode education-text-subHeader"
@@ -46,7 +46,7 @@ export default function EducationCard({school}) {
                 }
               >
                 {school.subHeader}
-              </p>
+              </h5>
               <p
                 className={`${
                   isDark ? "dark-mode" : ""

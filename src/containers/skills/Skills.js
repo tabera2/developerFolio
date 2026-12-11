@@ -21,7 +21,7 @@ export default function Skills() {
               <DisplayLottie animationData={codingPerson} />
             ) : (
               <img
-                alt=""
+                alt="Man Working"
                 src={require("../../assets/images/developerActivity.svg")}
               ></img>
             )}
@@ -29,11 +29,11 @@ export default function Skills() {
         </Fade>
         <Fade right duration={1000}>
           <div className="skills-text-div">
-            <h2
+            <h1
               className={isDark ? "dark-mode skills-heading" : "skills-heading"}
             >
               {skillsSection.title}{" "}
-            </h2>
+            </h1>
             <p
               className={
                 isDark

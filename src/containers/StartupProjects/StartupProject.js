@@ -5,6 +5,14 @@ import {Fade} from "react-reveal";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function StartupProject() {
+  function openUrlInNewTab(url) {
+    if (!url) {
+      return;
+    }
+    var win = window.open(url, "_blank");
+    win.focus();
+  }
+
   const {isDark} = useContext(StyleContext);
   if (!bigProjects.display) {
     return null;
@@ -13,7 +21,7 @@ export default function StartupProject() {
     <Fade bottom duration={1000} distance="20px">
       <div className="main" id="projects">
         <div>
-          <h2 className="skills-heading">{bigProjects.title}</h2>
+          <h1 className="skills-heading">{bigProjects.title}</h1>
           <p
             className={
               isDark
@@ -39,21 +47,17 @@ export default function StartupProject() {
                     <div className="project-image">
                       <img
                         src={project.image}
-                        alt={project.previewAlt || project.projectName}
-                        className={
-                          project.previewAlt
-                            ? "project-preview-image"
-                            : "card-image"
-                        }
+                        alt={project.projectName}
+                        className="card-image"
                       ></img>
                     </div>
                   ) : null}
                   <div className="project-detail">
-                    <h3
+                    <h5
                       className={isDark ? "dark-mode card-title" : "card-title"}
                     >
                       {project.projectName}
-                    </h3>
+                    </h5>
                     <p
                       className={
                         isDark ? "dark-mode card-subtitle" : "card-subtitle"
@@ -65,20 +69,15 @@ export default function StartupProject() {
                       <div className="project-card-footer">
                         {project.footerLink.map((link, i) => {
                           return (
-                            <a
+                            <span
                               key={i}
                               className={
                                 isDark ? "dark-mode project-tag" : "project-tag"
                               }
-                              href={link.url}
-                              aria-label={
-                                link.name + " for " + project.projectName
-                              }
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              onClick={() => openUrlInNewTab(link.url)}
                             >
                               {link.name}
-                            </a>
+                            </span>
                           );
                         })}
                       </div>
